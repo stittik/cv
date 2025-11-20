@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafePay Shield - Mobile Prototype</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Screen 1: Transfer Initiation -->
+    <div id="screen1" class="screen active">
+        <div class="transfer-form">
+            <h1>UPI Transfer</h1>
+            <div class="input-group">
+                <label>Recipient:</label>
+                <input type="text" value="Ravi Kumar Sharma (A/c ****6704)" readonly>
+            </div>
+            <div class="input-group">
+                <label>Amount:</label>
+                <input type="text" value="₹85,000" readonly>
+            </div>
+            <button class="btn-primary" onclick="showScreen(2)">Send Money</button>
+        </div>
+        <div id="popup" class="popup">
+            <div class="popup-content">
+                <h2>High-value payment detected</h2>
+                <p>Quick 25-second video verification required for your safety.</p>
+                <button class="btn-green" onclick="showScreen(3)">Start Video Check Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Video Call -->
+    <div id="screen2" class="screen">
+        <div class="video-call">
+            <div class="camera-feed">
+                <img src="camera-placeholder.png" alt="Camera Feed">
+            </div>
+            <div class="ai-avatar">
+                <img src="ai-avatar.png" alt="AI Avatar">
+            </div>
+            <div class="overlay-text">Hi Rajesh ji, this is ICICI Bank security check</div>
+            <button class="btn-next" onclick="showScreen(4)">Next</button>
+        </div>
+    </div>
+
+    <!-- Screen 3: Question 1 -->
+    <div id="screen3" class="screen">
+        <div class="question-screen">
+            <div class="ai-message">
+                <p>Security question: What is the name of your first school?</p>
+            </div>
+            <div class="user-response">
+                <p>User answers verbally...</p>
+                <div class="check-icon">✓</div>
+            </div>
+            <button class="btn-next" onclick="showScreen(5)">Next</button>
+        </div>
+    </div>
+
+    <!-- Screen 4: Question 2 -->
+    <div id="screen4" class="screen">
+        <div class="question-screen">
+            <div class="ai-message">
+                <p>You are sending ₹85,000 to Ravi Kumar Sharma (A/c ****6704).<br>Please tell me – what is this payment for?</p>
+            </div>
+            <div class="user-response">
+                <p>User answers verbally...</p>
+                <div class="check-icon">✓</div>
+            </div>
+            <button class="btn-success" onclick="showScreen(6)">Success</button>
+            <button class="btn-fail" onclick="showScreen(7)">Fail</button>
+        </div>
+    </div>
+
+    <!-- Screen 5: Success -->
+    <div id="screen5" class="screen">
+        <div class="result-screen success">
+            <div class="tick-icon">✓</div>
+            <h2>Verified!</h2>
+            <p>Transaction approved in 2 seconds</p>
+            <div class="confetti"></div>
+        </div>
+    </div>
+
+    <!-- Screen 6: Fail -->
+    <div id="screen6" class="screen">
+        <div class="result-screen fail">
+            <div class="x-icon">✗</div>
+            <h2>Verification failed</h2>
+            <p>Transaction paused. Our team will call you in 2 minutes.</p>
+        </div>
+    </div>
+
+    <!-- Bonus: Onboarding -->
+    <div id="screen7" class="screen">
+        <div class="onboarding">
+            <h1>Onboarding</h1>
+            <p>Record 5 secret questions privately with AI</p>
+            <button class="btn-primary" onclick="showScreen(1)">Back to Start</button>
+        </div>
+    </div>
+
+    <!-- Bonus: Settings -->
+    <div id="screen8" class="screen">
+        <div class="settings">
+            <h1>Settings</h1>
+            <p>Adjust threshold: ₹50k / ₹1 lakh / ₹2 lakh</p>
+            <button class="btn-primary" onclick="showScreen(1)">Back to Start</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
